@@ -1,0 +1,52 @@
+<div class="container">
+  <!-- Header Profil -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>
+          <i class="pi pi-user mr-3"></i>
+          Mon Profil
+          <small *ngIf="role">{{ role }}</small>
+        </h2>
+        <p class="subtitle">Gérez vos informations personnelles et mot de passe</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulaire Profil -->
+  <div class="form-container">
+    <form [formGroup]="profileForm" (ngSubmit)="submit()">
+      <!-- Nom & Prénom -->
+      <div class="row">
+        <input type="text" placeholder="Nom" formControlName="nom">
+        <input type="text" placeholder="Prénom" formControlName="prenom">
+      </div>
+
+      <!-- Téléphone -->
+      <div class="row">
+        <input type="text" placeholder="Téléphone" formControlName="telephone">
+      </div>
+
+      <!-- Adresse (ETUDIANT uniquement) -->
+      <div *ngIf="role === 'ETUDIANT'" class="row">
+        <input type="text" placeholder="Adresse" formControlName="adresse">
+      </div>
+
+      <hr>
+
+      <!-- Changer mot de passe -->
+      <h3>Changer le mot de passe</h3>
+      <div class="row">
+        <input type="password" placeholder="Ancien mot de passe" formControlName="ancienMotDePasse">
+        <input type="password" placeholder="Nouveau mot de passe" formControlName="nouveauMotDePasse">
+      </div>
+
+      <!-- Bouton -->
+      <button type="submit" class="btn-submit">Mettre à jour</button>
+    </form>
+  </div>
+
+  <!-- Toast Messages -->
+  <div *ngIf="message" class="toast success-toast">{{ message }}</div>
+  <div *ngIf="error" class="toast error-toast">{{ error }}</div>
+</div>

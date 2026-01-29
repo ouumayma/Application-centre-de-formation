@@ -1,0 +1,344 @@
+@import 'primeicons/primeicons.css';
+
+:host {
+  --primary-color: #3B82F6;
+  --primary-light: #EFF6FF;
+  --secondary-color: #64748B;
+  --success-color: #10B981;
+  --warning-color: #F59E0B;
+  --danger-color: #EF4444;
+  --info-color: #0EA5E9;
+  --border-radius: 8px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease;
+}
+
+/* Container */
+.container {
+  padding: 1.5rem;
+  background-color: #F9FAFB;
+  min-height: calc(100vh - 70px);
+}
+
+/* Page Header */
+.page-header {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #E5E7EB;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-text h2 {
+  color: #1F2937;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.header-text h2 i {
+  color: var(--primary-color);
+}
+
+.subtitle {
+  color: #6B7280;
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Search Input */
+.search-input {
+  position: relative;
+  min-width: 300px;
+}
+
+.search-input i {
+  color: #6B7280;
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.search-field {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem !important;
+  border-radius: var(--border-radius) !important;
+  border: 1px solid #D1D5DB !important;
+  transition: var(--transition);
+}
+
+.search-field:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Stats Cards */
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #E5E7EB;
+  transition: var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+}
+
+.bg-primary { background: var(--primary-color); }
+.bg-success { background: var(--success-color); }
+.bg-warning { background: var(--warning-color); }
+.bg-info { background: var(--info-color); }
+.bg-danger { background: var(--danger-color); }
+
+.stat-info h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+  line-height: 1;
+}
+
+.stat-info p {
+  color: #6B7280;
+  margin: 0.25rem 0 0 0;
+  font-size: 0.9rem;
+}
+
+/* Table Container */
+.table-container {
+  background: white;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #E5E7EB;
+}
+
+/* Table Styling */
+::ng-deep .p-datatable .p-datatable-thead > tr > th {
+  background: #F3F4F6;
+  color: #374151;
+  font-weight: 600;
+  padding: 1rem;
+  border: 1px solid #E5E7EB;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+  padding: 1rem;
+  border: 1px solid #F3F4F6;
+  vertical-align: middle;
+}
+
+::ng-deep .p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
+  background: #F9FAFB;
+}
+
+::ng-deep .p-datatable .p-datatable-tbody > tr:hover {
+  background: #F0F9FF !important;
+}
+
+/* Badges */
+.group-code {
+  background: var(--primary-light);
+  color: var(--primary-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: 'Monaco', 'Consolas', monospace;
+  display: inline-block;
+}
+
+.capacity-badge {
+  background: #FEF3C7;
+  color: var(--warning-color);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Students Container */
+.students-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 400px;
+}
+
+.student-badge {
+  background: var(--primary-color);
+  color: white;
+  padding: 0.35rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.student-badge:hover {
+  background: #2563EB;
+  transform: translateY(-1px);
+}
+
+.student-badge i {
+  font-size: 0.7rem;
+}
+
+.no-data {
+  color: #9CA3AF;
+  font-style: italic;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.empty-state h3 {
+  color: #374151;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.empty-state p {
+  color: #6B7280;
+  margin-bottom: 1.5rem;
+}
+
+/* Loading State */
+.loading-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.loading-state p {
+  color: #6B7280;
+  margin-top: 1rem;
+}
+
+/* Paginator */
+::ng-deep .p-paginator {
+  background: #F9FAFB !important;
+  border: none !important;
+  border-top: 1px solid #E5E7EB !important;
+  padding: 1rem !important;
+}
+
+/* Utility classes */
+.mr-1 { margin-right: 0.25rem; }
+.mr-2 { margin-right: 0.5rem; }
+.mr-3 { margin-right: 0.75rem; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .search-input {
+    min-width: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .header-text {
+    text-align: center;
+  }
+  
+  .header-text h2 {
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+  
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .search-input {
+    width: 100%;
+    min-width: 100%;
+  }
+  
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .students-container {
+    max-width: 100%;
+  }
+}
+
+/* Loading Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::ng-deep .p-datatable-tbody > tr {
+  animation: fadeIn 0.3s ease-out;
+}

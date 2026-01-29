@@ -1,0 +1,54 @@
+<div class="login-page">
+  <div class="login-box">
+
+    <!-- Header -->
+    <div class="login-header">
+      <div class="icon-wrapper">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <h2>Bienvenue</h2>
+      <p>Connectez-vous à votre espace</p>
+    </div>
+
+    <!-- Form -->
+    <form (ngSubmit)="onSubmit()" class="login-form">
+
+      <!-- Username -->
+      <div class="field">
+        <input
+          type="text"
+          id="username"
+          [(ngModel)]="credentials.username"
+          name="username"
+          placeholder="Nom d'utilisateur"
+          required
+        />
+        <i class="fas fa-user field-icon"></i>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="credentials.password"
+          name="password"
+          placeholder="Mot de passe"
+          required
+        />
+        <i class="fas fa-lock field-icon"></i>
+      </div>
+
+      <!-- Button -->
+      <button
+        type="submit"
+        class="login-button"
+        [disabled]="loading">
+        <span *ngIf="!loading">Se connecter</span>
+        <span *ngIf="loading"><i class="fas fa-spinner fa-spin"></i> Connexion...</span>
+      </button>
+
+    </form>
+
+  </div>
+</div>

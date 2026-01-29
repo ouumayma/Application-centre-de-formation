@@ -1,0 +1,50 @@
+<p-sidebar [(visible)]="visible" position="left" [style]="{width: '300px'}">
+    <div class="sidebar-header">
+        <h3>Menu Navigation</h3>
+    </div>
+
+    <ul class="sidebar-menu">
+        <li>
+            <a routerLink="/etudiants" routerLinkActive="active" (click)="visible=false">
+                <i class="pi pi-users"></i>
+                Étudiants
+            </a>
+        </li>
+        <li>
+            <a routerLink="/formateurs" routerLinkActive="active" (click)="visible=false">
+                <i class="pi pi-user-edit"></i>
+                Formateurs
+            </a>
+        </li>
+        <li>
+            <a routerLink="/cours" routerLinkActive="active" (click)="visible=false">
+                <i class="pi pi-book"></i>
+                Cours
+            </a>
+        </li>
+        <li>
+            <a routerLink="/groupes" routerLinkActive="active" (click)="visible=false">
+                <i class="pi pi-users"></i>
+                Groupes
+            </a>
+        </li>
+        <li>
+            <a routerLink="/inscriptions" routerLinkActive="active" (click)="visible=false">
+                <i class="pi pi-file-edit"></i>
+                Inscriptions
+            </a>
+        </li>
+        <li>
+            <a routerLink="/notes" routerLinkActive="active" (click)="visible=false">
+                <i class="pi pi-chart-bar"></i>
+                Notes
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-footer">
+        <p>© 2025 Gestion Étudiants</p>
+    </div>
+</p-sidebar>
+
+<button pButton icon="pi pi-bars" class="menu-toggle" (click)="visible=true"></button>

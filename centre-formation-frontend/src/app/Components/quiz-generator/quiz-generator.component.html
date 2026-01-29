@@ -1,0 +1,76 @@
+<p-dialog 
+  header="Générateur de Quiz IA ✨" 
+  [(visible)]="displayDialog" 
+  [modal]="true" 
+  [style]="{width: '60vw', maxWidth: '800px'}" 
+  [draggable]="false" 
+  [resizable]="false"
+  styleClass="ai-dialog">
+
+  <div class="ai-container">
+    
+    <!-- HEADER -->
+    <div class="ai-header">
+      <p>Entrez un sujet, et l'IA générera instantanément un QCM pour vous.</p>
+    </div>
+
+    <!-- FORMULAIRE -->
+    <div class="p-fluid grid-form" *ngIf="!generatedQuiz && !loading">
+      <div class="p-field">
+        <label for="topic">Sujet du cours / Concept <span class="required">*</span></label>
+        <div class="p-input-icon-left">
+          <i class="fas fa-magic"></i>
+          <input pInputText id="topic" [(ngModel)]="topic" placeholder="Ex: Spring Boot Architecture, Les volcans..." />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="p-field col-6">
+          <label>Nombre de questions</label>
+          <p-inputNumber [(ngModel)]="nbQuestions" [min]="1" [max]="20" [showButtons]="true"></p-inputNumber>
+        </div>
+        <div class="p-field col-6">
+          <label>Difficulté</label>
+          <p-dropdown [options]="difficulties" [(ngModel)]="difficulty"></p-dropdown>
+        </div>
+      </div>
+
+      <div class="action-area">
+        <button pButton label="Générer le Quiz" icon="fas fa-robot" class="p-button-primary ai-btn" (click)="generate()"></button>
+      </div>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div class="loading-state" *ngIf="loading">
+      <i class="fas fa-circle-notch fa-spin ai-spinner"></i>
+      <h3>L'IA réfléchit...</h3>
+      <p>Création de questions pertinentes sur "{{ topic }}"</p>
+    </div>
+
+    <!-- RESULTATS -->
+    <div class="results-area" *ngIf="generatedQuiz">
+      <div class="results-header">
+        <h3>Quiz Généré</h3>
+        <button pButton icon="fas fa-copy" label="Copier" class="p-button-outlined p-button-sm" (click)="copyToClipboard()"></button>
+        <button pButton icon="fas fa-redo" label="Nouveau" class="p-button-text p-button-sm" (click)="generatedQuiz = null"></button>
+      </div>
+
+      <div class="quiz-preview">
+        <div *ngFor="let q of generatedQuiz; let i = index" class="quiz-item">
+          <div class="question-title">
+            <span class="q-num">{{ i + 1 }}</span>
+            <strong>{{ q.question }}</strong>
+          </div>
+          <ul class="options-list">
+            <li *ngFor="let opt of q.options" [class.correct]="opt === q.answer">
+              {{ opt }}
+              <i *ngIf="opt === q.answer" class="fas fa-check-circle ml-2 text-success"></i>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</p-dialog>
+<p-toast></p-toast>

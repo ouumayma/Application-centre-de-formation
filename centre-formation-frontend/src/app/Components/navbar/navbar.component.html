@@ -1,0 +1,98 @@
+<nav class="modern-navbar" *ngIf="currentUser">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <i class="pi pi-graduation-cap"></i>
+      <span>Centre Formation IIT</span>
+    </div>
+    
+    <div class="navbar-menu">
+      <div class="nav-links">
+        <!-- Admin -->
+        <a *ngIf="isAdmin()" routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a *ngIf="isAdmin()" routerLink="/admin/etudiants" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-users"></i>
+          <span>Étudiants</span>
+        </a>
+        <a *ngIf="isAdmin()" routerLink="/admin/formateurs" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-id-card"></i>
+          <span>Formateurs</span>
+        </a>
+        <!-- <a *ngIf="isAdmin() || isFormateur()" routerLink="/admin/cours" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-book"></i>
+          <span>Cours</span>
+        </a> -->
+        
+        <!-- Formateur -->
+         <!-- <a *ngIf="isFormateur()" routerLink="/formateur/Dashboard" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-bookmark"></i>
+          <span>Dashboard</span>
+        </a>  -->
+            <a *ngIf="isFormateur()" routerLink="/formateur/dashboard" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-home"></i>
+          <span>Dashboard</span>
+            </a>
+        <a *ngIf="isFormateur()" routerLink="/formateur/mes-cours" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-bookmark"></i>
+          <span>Mes Cours</span>
+        </a> 
+        
+
+         <!-- <a *ngIf="isFormateur()" routerLink="/formateur/cours" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-bookmark"></i>
+          <span>Cours</span>
+        </a> -->
+         <a *ngIf="isFormateur()" routerLink="/formateur/groupes" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-users"></i>
+          <span>Groupes</span>
+        </a>
+        <a *ngIf="isFormateur()" routerLink="/formateur/notes" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-list-check"></i>
+          <span>Notes</span>
+        </a>
+        
+        <!-- Étudiant -->
+        <a *ngIf="isEtudiant()" routerLink="/etudiant/dashboard" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a *ngIf="isEtudiant()" routerLink="/etudiant/cours-disponibles" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-book"></i>
+          <span>Cours</span>
+        </a>
+        <a *ngIf="isEtudiant()" routerLink="/etudiant/mes-notes" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-chart-line"></i>
+          <span>Mes Notes</span>
+        </a>
+         <a *ngIf="isEtudiant()" routerLink="/etudiant/profil" routerLinkActive="active" class="nav-link">
+          <i class="pi pi-user mr-3"></i>
+          <span>Mon profil</span>
+        </a>
+      </div>
+      
+      <div class="navbar-user">
+        <div class="user-info">
+          <div class="user-avatar">
+            {{ getUserPrenom().charAt(0) }}{{ getUserNom().charAt(0) }}
+          </div>
+          <div class="user-details">
+            <strong>{{ getUserPrenom() }} {{ getUserNom() }}</strong>
+            <span class="user-role" [ngClass]="{
+              'role-admin': isAdmin(),
+              'role-formateur': isFormateur(),
+              'role-etudiant': isEtudiant()
+            }">
+              {{ getUserRole() }}
+            </span>
+          </div>
+        </div>
+        <button class="btn-logout" (click)="logout()">
+          <i class="pi pi-sign-out"></i>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

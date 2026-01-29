@@ -1,0 +1,144 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>
+        <i class="bi bi-people"></i> Étudiants Inscrits
+      </h2>
+      <p class="text-muted mb-0" *ngIf="cours">
+        {{ cours.titre }} ({{ cours.code }})
+      </p>
+    </div>
+    <button class="btn btn-outline-secondary" (click)="retour()">
+      <i class="bi bi-arrow-left"></i> Retour
+    </button>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle"></i> {{ error }}
+  </div>
+
+  <!-- Statistiques -->
+  <div class="row mb-4" *ngIf="!loading && etudiants.length > 0">
+    <div class="col-md-4">
+      <div class="card bg-primary text-white">
+        <div class="card-body text-center">
+          <h6>Étudiants inscrits</h6>
+          <h3>{{ etudiants.length }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-success text-white">
+        <div class="card-body text-center">
+          <h6>Notes saisies</h6>
+          <h3>{{ getNbNotesTotal() }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card bg-info text-white">
+        <div class="card-body text-center">
+          <h6>Moyenne générale</h6>
+          <h3>{{ getMoyenneCours() | number:'1.2-2' }}/20</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liste des étudiants -->
+  <div class="card shadow-sm" *ngIf="!loading">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th (click)="sortBy('matricule')" style="cursor: pointer;">
+                Matricule
+                <i class="bi" [ngClass]="getSortIcon('matricule')"></i>
+              </th>
+              <th (click)="sortBy('nom')" style="cursor: pointer;">
+                Nom
+                <i class="bi" [ngClass]="getSortIcon('nom')"></i>
+              </th>
+              <th (click)="sortBy('prenom')" style="cursor: pointer;">
+                Prénom
+                <i class="bi" [ngClass]="getSortIcon('prenom')"></i>
+              </th>
+              <th>Inscription</th>
+              <th (click)="sortBy('nbNotes')" style="cursor: pointer;">
+                Notes
+                <i class="bi" [ngClass]="getSortIcon('nbNotes')"></i>
+              </th>
+              <th (click)="sortBy('moyenne')" style="cursor: pointer;">
+                Moyenne
+                <i class="bi" [ngClass]="getSortIcon('moyenne')"></i>
+              </th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let etudiant of etudiants">
+              <td><code>{{ etudiant.matricule }}</code></td>
+              <td><strong>{{ etudiant.nom }}</strong></td>
+              <td>{{ etudiant.prenom }}</td>
+              <td>
+                <small class="text-muted">
+                  {{ etudiant.dateInscription | date:'dd/MM/yyyy' }}
+                </small>
+              </td>
+              <td>
+                <!-- CORRECTION : Utilisez nbNotes au lieu de notes.length -->
+                <span class="badge" 
+                      [ngClass]="{
+                        'bg-secondary': (etudiant.nbNotes || 0) === 0,
+                        'bg-info': (etudiant.nbNotes || 0) > 0
+                      }">
+                  {{ etudiant.nbNotes || 0 }} note(s)
+                </span>
+              </td>
+              <td>
+                <strong [ngClass]="getMoyenneColor(etudiant.moyenne)">
+                  {{ (etudiant.moyenne || 0) | number:'1.2-2' }}/20
+                </strong>
+              </td>
+              <td>
+                <!-- CORRECTION : Utilisez etudiant.etudiantId au lieu de etudiant.id -->
+                <button class="btn btn-sm btn-outline-primary" 
+                        (click)="gererNotes(etudiant.etudiantId)">
+                  <i class="bi bi-clipboard-check"></i> Notes
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="etudiants.length === 0" class="p-4 text-center">
+          <div class="alert alert-info mb-0">
+            <i class="bi bi-info-circle"></i>
+            Aucun étudiant inscrit à ce cours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="mt-4" *ngIf="!loading && etudiants.length > 0">
+    <div class="d-flex gap-2">
+      <!-- CORRECTION : Utilisez this.router.navigate -->
+      <!-- CORRECTION : Supprimez 'this.' devant router.navigate -->
+<button class="btn btn-success" 
+        (click)="navigateToNotes()">
+  <i class="bi bi-clipboard-check"></i> Gérer les notes
+</button>
+      <!-- AJOUT : Appel à exportListe() -->
+      <button class="btn btn-outline-primary" (click)="exportListe()">
+        <i class="bi bi-file-earmark-pdf"></i> Exporter la liste
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary"></div>
+  </div>
+</div>

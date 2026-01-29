@@ -1,0 +1,146 @@
+.ai-dialog .p-dialog-header {
+    background: linear-gradient(135deg, #6366F1, #8B5CF6);
+    color: white;
+}
+
+.ai-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #6B7280;
+    font-size: 1.1rem;
+}
+
+.grid-form {
+    padding: 0 1rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.col-6 {
+    width: 50%;
+}
+
+.required {
+    color: #EF4444;
+}
+
+.action-area {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.ai-btn {
+    background: linear-gradient(135deg, #6366F1, #8B5CF6) !important;
+    border: none;
+    font-size: 1.1rem;
+    padding: 0.8rem 2rem;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    transition: transform 0.2s;
+}
+
+.ai-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+/* Loading */
+.loading-state {
+    text-align: center;
+    padding: 3rem;
+}
+
+.ai-spinner {
+    font-size: 3rem;
+    color: #8B5CF6;
+    margin-bottom: 1rem;
+}
+
+/* Results */
+.results-area {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.quiz-preview {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.quiz-item {
+    background: #F9FAFB;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid #E5E7EB;
+}
+
+.question-title {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: #1F2937;
+}
+
+.q-num {
+    background: #E0E7FF;
+    color: #4F46E5;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.options-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.options-list li {
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+    background: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+    color: #4B5563;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.options-list li.correct {
+    background: #ECFDF5;
+    border-color: #10B981;
+    color: #065F46;
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

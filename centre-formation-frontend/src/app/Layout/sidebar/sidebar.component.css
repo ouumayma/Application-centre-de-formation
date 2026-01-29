@@ -1,0 +1,271 @@
+/* sidebar.component.css - Sidebar blanc avec texte #0077b6 */
+
+/* Style du bouton toggle */
+.menu-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  background: #0077b6 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.3);
+  transition: all 0.3s ease;
+  color: white !important;
+}
+
+.menu-toggle:hover {
+  background: #005f8a !important;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 119, 182, 0.4);
+}
+
+/* Sidebar styles - BLANC */
+::ng-deep .p-sidebar {
+  background: #ffffff !important;
+  border: none !important;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1) !important;
+  border-right: 2px solid #e6f7ff !important;
+}
+
+::ng-deep .p-sidebar .p-sidebar-header {
+  background: #ffffff !important;
+  border: none !important;
+  padding: 25px 20px 15px !important;
+}
+
+::ng-deep .p-sidebar .p-sidebar-close {
+  color: #0077b6 !important;
+  background: transparent !important;
+  border: 2px solid #0077b6 !important;
+  border-radius: 6px !important;
+  transition: all 0.3s ease;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+::ng-deep .p-sidebar .p-sidebar-close:hover {
+  background: #0077b6 !important;
+  color: white !important;
+}
+
+::ng-deep .p-sidebar .p-sidebar-content {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+/* Header du sidebar */
+.sidebar-header {
+  padding: 0 20px 20px;
+  border-bottom: 2px solid #e6f7ff;
+  margin-bottom: 15px;
+  flex-shrink: 0;
+}
+
+.sidebar-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: #0077b6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Menu list */
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.sidebar-menu li {
+  margin: 0;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  color: #0077b6;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+  background: transparent;
+  position: relative;
+}
+
+.sidebar-menu a:hover {
+  background: #e6f7ff;
+  color: #005f8a;
+  padding-left: 25px;
+  border-left: 4px solid #0077b6;
+}
+
+.sidebar-menu a.active {
+  background: #e6f7ff;
+  color: #0077b6;
+  border-left: 4px solid #0077b6;
+  font-weight: 700;
+}
+
+/* Icônes pour les liens */
+.sidebar-menu a i {
+  margin-right: 12px;
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+  color: #0096c7;
+  transition: all 0.3s ease;
+}
+
+.sidebar-menu a:hover i,
+.sidebar-menu a.active i {
+  color: #0077b6;
+  transform: scale(1.1);
+}
+
+/* Indicateur de page active */
+.sidebar-menu a.active::before {
+  content: '';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  background: #0077b6;
+  border-radius: 50%;
+}
+
+/* Footer du sidebar */
+.sidebar-footer {
+  padding: 15px 20px;
+  background: #f8fdff;
+  border-top: 2px solid #e6f7ff;
+  flex-shrink: 0;
+  margin-top: auto;
+}
+
+.sidebar-footer p {
+  color: #0077b6;
+  font-size: 12px;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Animation d'entrée */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+::ng-deep .p-sidebar-left {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Animation pour les éléments du menu */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sidebar-menu li {
+  animation: fadeInUp 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.sidebar-menu li:nth-child(1) { animation-delay: 0.1s; }
+.sidebar-menu li:nth-child(2) { animation-delay: 0.15s; }
+.sidebar-menu li:nth-child(3) { animation-delay: 0.2s; }
+.sidebar-menu li:nth-child(4) { animation-delay: 0.25s; }
+.sidebar-menu li:nth-child(5) { animation-delay: 0.3s; }
+.sidebar-menu li:nth-child(6) { animation-delay: 0.35s; }
+
+/* Scrollbar personnalisée pour le menu */
+.sidebar-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+  background: #0077b6;
+  border-radius: 3px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+  background: #005f8a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  ::ng-deep .p-sidebar {
+    width: 280px !important;
+  }
+  
+  .menu-toggle {
+    padding: 10px 14px !important;
+    top: 15px;
+    left: 15px;
+  }
+  
+  .sidebar-menu a {
+    padding: 14px 18px;
+    font-size: 14px;
+  }
+  
+  .sidebar-header {
+    padding: 0 18px 15px;
+  }
+  
+  .sidebar-header h3 {
+    font-size: 20px;
+  }
+  
+  .sidebar-footer {
+    padding: 12px 18px;
+  }
+}
+
+/* Style spécifique pour les liens actifs avec routerLinkActive */
+:host ::ng-deep .sidebar-menu a.active {
+  background: linear-gradient(90deg, rgba(0, 119, 182, 0.1) 0%, rgba(0, 119, 182, 0.05) 100%);
+  color: #0077b6;
+  border-left: 4px solid #0077b6;
+  box-shadow: inset 4px 0 10px rgba(0, 119, 182, 0.1);
+}
+
+/* Style pour le bouton toggle quand la sidebar est ouverte */
+:host-context(.p-sidebar-visible) .menu-toggle {
+  opacity: 0.7;
+  transform: scale(0.9);
+}
+
+:host-context(.p-sidebar-visible) .menu-toggle:hover {
+  opacity: 1;
+  transform: scale(1);
+}

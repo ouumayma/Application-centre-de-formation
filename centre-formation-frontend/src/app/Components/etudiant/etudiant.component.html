@@ -1,0 +1,72 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Gestion des Étudiants</h2>
+    <button class="btn btn-primary" (click)="addEtudiant()">
+      <i class="bi bi-plus-circle"></i> Nouvel Étudiant
+    </button>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <div class="input-group">
+        <input 
+          type="text" 
+          class="form-control" 
+          placeholder="Rechercher un étudiant..."
+          [(ngModel)]="searchKeyword"
+          (keyup.enter)="search()">
+        <button class="btn btn-outline-secondary" (click)="search()">
+          Rechercher
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <div class="table-responsive" *ngIf="!loading">
+    <table class="table table-striped table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Groupe</th>
+          <th>Spécialité</th>
+          <th>Date Inscription</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let etudiant of etudiants">
+          <td>{{ etudiant.matricule }}</td>
+          <td>{{ etudiant.nom }}</td>
+          <td>{{ etudiant.prenom }}</td>
+          <td>{{ etudiant.email }}</td>
+          <td>{{ etudiant.groupeNom || '-' }}</td>
+          <td>{{ etudiant.specialiteNom || '-' }}</td>
+          <td>{{ etudiant.dateInscription | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <button class="btn btn-sm btn-info me-1" (click)="editEtudiant(etudiant.id)">
+              Modifier
+            </button>
+            <button class="btn btn-sm btn-danger" (click)="deleteEtudiant(etudiant.id)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <div *ngIf="etudiants.length === 0" class="alert alert-info">
+      Aucun étudiant trouvé.
+    </div>
+  </div>
+</div>

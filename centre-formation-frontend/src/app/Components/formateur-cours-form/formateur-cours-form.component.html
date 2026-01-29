@@ -1,0 +1,205 @@
+<div class="container">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <!-- Carte principale -->
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">
+            <i class="bi bi-book"></i>
+            {{ isEditMode ? 'Modifier le cours' : 'Nouveau cours' }}
+          </h3>
+        </div>
+        
+        <div class="card-body">
+          <!-- Message d'erreur -->
+          <div *ngIf="error" class="alert alert-danger alert-dismissible fade show">
+            <i class="bi bi-exclamation-triangle me-2"></i> 
+            {{ error }}
+            <button type="button" class="btn-close" (click)="error = ''" aria-label="Fermer"></button>
+          </div>
+
+          <!-- Formulaire -->
+          <form (ngSubmit)="onSubmit()" #coursForm="ngForm" class="cours-form">
+            <!-- Titre -->
+            <div class="form-group mb-3">
+              <label for="titre" class="form-label">
+                <i class="bi bi-card-heading"></i> Titre du cours *
+              </label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="titre"
+                [(ngModel)]="cours.titre"
+                name="titre"
+                placeholder="Ex: Framework Spring Boot"
+                required
+                maxlength="200"
+                #titreInput="ngModel">
+              <small class="text-muted">
+                Maximum 200 caractères 
+                <span class="float-end">{{ titreInput.value?.length || 0 }}/200</span>
+              </small>
+              <div *ngIf="titreInput.invalid && titreInput.touched" class="text-danger mt-1">
+                <small>Le titre est requis</small>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group mb-3">
+              <label for="description" class="form-label">
+                <i class="bi bi-text-paragraph"></i> Description
+              </label>
+              <textarea 
+                class="form-control" 
+                id="description"
+                [(ngModel)]="cours.description"
+                name="description"
+                rows="4"
+                placeholder="Description détaillée du cours..."
+                maxlength="1000"
+                #descInput="ngModel"></textarea>
+              <small class="text-muted">
+                Maximum 1000 caractères
+                <span class="float-end">{{ descInput.value?.length || 0 }}/1000</span>
+              </small>
+            </div>
+
+            <!-- Nombre d'heures et Coefficient -->
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="nbHeures" class="form-label">
+                  <i class="bi bi-clock"></i> Nombre d'heures *
+                </label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="nbHeures"
+                  [(ngModel)]="cours.nbHeures"
+                  name="nbHeures"
+                  min="1"
+                  max="500"
+                  required
+                  #heuresInput="ngModel">
+                <small class="text-muted">Volume horaire total</small>
+                <div *ngIf="heuresInput.invalid && heuresInput.touched" class="text-danger mt-1">
+                  <small>Nombre d'heures requis (1-500)</small>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="coefficient" class="form-label">
+                  <i class="bi bi-star"></i> Coefficient *
+                </label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  id="coefficient"
+                  [(ngModel)]="cours.coefficient"
+                  name="coefficient"
+                  min="0.5"
+                  max="10"
+                  step="0.5"
+                  required
+                  #coeffInput="ngModel">
+                <small class="text-muted">Entre 0.5 et 10</small>
+                <div *ngIf="coeffInput.invalid && coeffInput.touched" class="text-danger mt-1">
+                  <small>Coefficient requis (0.5-10)</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informations lecture seule en mode édition -->
+            <div *ngIf="isEditMode" class="alert alert-info">
+              <h6 class="alert-heading mb-3">
+                <i class="bi bi-info-circle me-2"></i>Informations du cours
+              </h6>
+              <div class="row">
+                <div class="col-md-4">
+                  <strong>Code :</strong>
+                  <div class="badge bg-light mt-1 d-block">{{ cours.code }}</div>
+                </div>
+                <div class="col-md-4">
+                  <strong>Inscrits :</strong>
+                  <div class="badge bg-light mt-1 d-block">{{ cours.nbInscrits || 0 }}</div>
+                </div>
+                <div class="col-md-4" *ngIf="cours.sessionNom">
+                  <strong>Session :</strong>
+                  <div class="badge bg-light mt-1 d-block">{{ cours.sessionNom }}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Aide -->
+            <div class="alert alert-warning" *ngIf="!isEditMode">
+              <i class="bi bi-info-circle me-2"></i>
+              <div>
+                <strong>Conseil :</strong> 
+                Le code du cours sera généré automatiquement. 
+                Vous pourrez ajouter des séances (emploi du temps) après la création.
+              </div>
+            </div>
+
+            <!-- Boutons -->
+            <div class="form-actions d-flex justify-content-between mt-4 pt-3">
+              <button 
+                type="button" 
+                class="btn btn-secondary"
+                (click)="annuler()"
+                [disabled]="loading">
+                <i class="bi bi-x-circle me-2"></i> Annuler
+              </button>
+              
+              <button 
+                type="submit" 
+                class="btn btn-primary"
+                [disabled]="!coursForm.valid || loading">
+                <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                <i class="bi" [class]="loading ? 'bi-hourglass-split' : 'bi-save'"></i>
+                {{ isEditMode ? 'Enregistrer' : 'Créer le cours' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Carte d'aide -->
+      <div class="card mt-4 border-info">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0">
+            <i class="bi bi-lightbulb me-2"></i> Bonnes pratiques
+          </h5>
+        </div>
+        <div class="card-body">
+          <ul class="tips-list">
+            <li>
+              <strong>Titre :</strong> 
+              Soyez clair et précis (ex: "Développement Web avec Angular 17")
+            </li>
+            <li>
+              <strong>Description :</strong> 
+              Indiquez les objectifs, prérequis et contenu du cours
+            </li>
+            <li>
+              <strong>Heures :</strong> 
+              Incluez CM, TD et TP dans le volume horaire total
+            </li>
+            <li>
+              <strong>Coefficient :</strong> 
+              Doit refléter l'importance du cours dans le cursus
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="spinner-container">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+      <p class="mt-3 text-muted">{{ isEditMode ? 'Mise à jour en cours...' : 'Création du cours...' }}</p>
+    </div>
+  </div>
+</div>

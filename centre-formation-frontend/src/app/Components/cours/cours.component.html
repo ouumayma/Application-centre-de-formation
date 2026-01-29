@@ -1,0 +1,141 @@
+<div class="container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>
+          <i class="pi pi-book mr-3"></i>
+          Gestion des Cours
+        </h2>
+        <p class="subtitle">Liste complète de tous les cours</p>
+      </div>
+      <!-- <button 
+        pButton 
+        label="Nouveau Cours" 
+        icon="pi pi-plus" 
+        class="p-button-primary"
+        routerLink="/cours/add">
+      </button> -->
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-cards">
+    <div class="stat-card">
+      <div class="stat-icon bg-primary">
+        <i class="pi pi-book"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ coursList.length }}</h3>
+        <p>Total des Cours</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="table-container">
+    <p-table 
+      [value]="coursList" 
+      [paginator]="true" 
+      [rows]="10" 
+      [responsiveLayout]="'scroll'"
+      styleClass="p-datatable-striped">
+      
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Code</th>
+          <th>Titre</th>
+          <th>Description</th>
+          <th>Nb Heures</th>
+          <th>Coefficient</th>
+          <th style="text-align: center;">Actions</th>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="body" let-cours>
+        <tr>
+          <td>
+            <span class="course-code">{{ cours.code }}</span>
+          </td>
+          <td>
+            <strong>{{ cours.titre }}</strong>
+          </td>
+          <td>
+            <span class="course-description">{{ cours.description }}</span>
+          </td>
+          <td>
+            <span class="hours-badge">
+              <i class="pi pi-clock mr-1"></i>
+              {{ cours.nbHeures }}h
+            </span>
+          </td>
+          <td>
+            <span class="coeff-badge">
+              <i class="pi pi-star-fill mr-1"></i>
+              {{ cours.coefficient }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <!-- View Notes -->
+              <button 
+                pButton 
+                pRipple
+                type="button"
+                icon="pi pi-list" 
+                class="p-button-rounded p-button-text p-button-secondary"
+                (click)="viewNotes(cours)"
+                pTooltip="Voir les notes"
+                tooltipPosition="top">
+              </button>
+
+              <!-- Edit -->
+              <button 
+                pButton 
+                pRipple
+                type="button"
+                icon="pi pi-pencil" 
+                class="p-button-rounded p-button-text p-button-warning"
+                (click)="editCours(cours)"
+                pTooltip="Modifier"
+                tooltipPosition="top">
+              </button>
+
+              <!-- Delete -->
+              <button 
+                pButton 
+                pRipple
+                type="button"
+                icon="pi pi-trash" 
+                class="p-button-rounded p-button-text p-button-danger"
+                (click)="deleteCours(cours)"
+                pTooltip="Supprimer"
+                tooltipPosition="top">
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <!-- Empty State -->
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6">
+            <div class="empty-state">
+              <i class="pi pi-inbox" style="font-size: 3rem; color: #9CA3AF;"></i>
+              <h3>Aucun cours trouvé</h3>
+              <p>Commencez par créer votre premier cours</p>
+              <button 
+                pButton 
+                label="Créer un cours" 
+                icon="pi pi-plus" 
+                class="p-button-primary"
+                routerLink="/cours/add">
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

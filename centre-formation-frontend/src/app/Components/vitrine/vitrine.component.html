@@ -1,0 +1,213 @@
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Centre Formation</span>
+    </div>
+    <div class="nav-links">
+      <button class="btn-nav btn-login" routerLink="/login">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+      <button class="btn-nav btn-signup" routerLink="/inscription">
+        <i class="fas fa-user-plus"></i> Inscription
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" [class.visible]="isHeroVisible">
+  <div class="hero-content">
+    <div class="hero-icon">
+      <i class="fas fa-graduation-cap"></i>
+    </div>
+    <h1 class="hero-title">L'Excellence <br> en Formation</h1>
+    <p class="hero-subtitle">Votre avenir commence ici.</p>
+    <p class="hero-description">
+      Une plateforme de gestion éducative moderne, intuitive et puissante pour les étudiants et les formateurs.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn-hero btn-primary" (click)="scrollToGestion()">
+        <i class="fas fa-rocket"></i> Commencer
+      </button>
+      <button class="btn-hero btn-secondary" (click)="scrollToGestion()">
+        <i class="fas fa-play-circle"></i> Démo
+      </button>
+    </div>
+  </div>
+  
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section">
+  <div class="container">
+    <h2 class="section-title">Pourquoi Nous Choisir ?</h2>
+    <p class="section-description">
+      Nous offrons une expérience d'apprentissage et de gestion sans compromis, alliant technologie de pointe et simplicité d'utilisation.
+    </p>
+    
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Suivi en temps réel</h3>
+        <p>Dashboard interactif pour suivre l'évolution des compétences.</p>
+      </div>
+      
+      <div class="feature-box">
+        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Sécurité Avancée</h3>
+        <p>Protection des données et accès sécurisé garantis.</p>
+      </div>
+      
+      <div class="feature-box">
+        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>100% Mobile</h3>
+        <p>Accédez à vos cours et outils partout, tout le temps.</p>
+      </div>
+      
+      <div class="feature-box">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <h3>Support Expert</h3>
+        <p>Une équipe dédiée pour vous accompagner 24/7.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GESTION SECTION -->
+<section id="gestion" class="gestion">
+  <div class="container">
+    <h2 class="section-title">Espace Gestion</h2>
+    <p class="section-description">
+      Pilotez votre activité de formation avec nos outils dédiés.
+    </p>
+    
+    <div class="gestion-grid">
+      <div class="gestion-card" *ngFor="let card of gestionCards" (click)="onCardClick(card.id)">
+        <div class="card-image">
+          <img [src]="card.imageUrl" [alt]="card.titre">
+          <div class="card-overlay">
+            <i [class]="card.icon"></i>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>
+            <i [class]="card.icon"></i>
+            {{ card.titre }}
+          </h3>
+          <p>{{ card.description }}</p>
+          <button class="card-btn">
+            Gérer <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="action-center">
+      <button class="btn-action btn-large">
+        <i class="fas fa-plus-circle"></i> Nouveau Module
+      </button>
+      <button class="btn-action btn-outline">
+        <i class="fas fa-file-download"></i> Rapports
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTICS SECTION -->
+<section class="statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <h3>1.2k+</h3>
+        <p>Étudiants</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+        <h3>50+</h3>
+        <p>Formateurs</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+        <h3>98%</h3>
+        <p>Réussite</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fas fa-globe"></i></div>
+        <h3>12</h3>
+        <p>Pays</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CENTRE GALLERY -->
+<section class="centre">
+  <div class="container">
+    <h2 class="section-title">Notre Campus</h2>
+    <p class="section-description">Un environnement inspirant pour apprendre.</p>
+    
+    <div class="centre-gallery">
+      <div class="gallery-item" *ngFor="let photo of centrePhotos">
+        <img [src]="photo.url" [alt]="photo.alt">
+        <div class="gallery-overlay">
+          <i class="fas fa-search-plus"></i>
+        </div>
+      </div>
+    </div>
+    
+    <div class="action-center">
+      <button class="btn-action btn-outline">
+        <i class="fas fa-images"></i> Voir la galerie
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-column">
+        <h3>Centre Formation</h3>
+        <p>L'excellence pédagogique au service de votre carrière.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#">Accueil</a></li>
+          <li><a href="#">Formations</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Contact</h4>
+        <ul>
+          <li><i class="fas fa-map-marker-alt"></i> Tunis, Tunisie</li>
+          <li><i class="fas fa-phone"></i> +216 12 345 678</li>
+          <li><i class="fas fa-envelope"></i> admin@centre.tn</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} Centre de Formation. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>

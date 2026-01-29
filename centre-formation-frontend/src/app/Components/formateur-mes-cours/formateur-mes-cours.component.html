@@ -1,0 +1,300 @@
+<div class="container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>
+          <i class="fas fa-book-reader mr-3"></i>
+          Mes Cours
+        </h2>
+        <p class="subtitle">Gérez vos cours assignés et leur contenu.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-cards">
+    <div class="stat-card">
+      <div class="stat-icon bg-primary">
+        <i class="fas fa-book"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ coursList.length }}</h3>
+        <p>Cours Total</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-container">
+    <p-table 
+      [value]="coursList" 
+      [paginator]="true" 
+      [rows]="10" 
+      [responsiveLayout]="'scroll'"
+      [loading]="loading"
+      styleClass="p-datatable-striped p-datatable-sm custom-table">
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Code</th>
+          <th>Titre</th>
+          <th>Description</th>
+          <th>Nb Heures</th>
+          <th>Coefficient</th>
+          <th style="text-align: center; width: 140px;">Actions</th>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="body" let-cours>
+        <tr>
+          <td><span class="course-code">{{ cours.code }}</span></td>
+          <td><strong class="text-main">{{ cours.titre }}</strong></td>
+          <td><span class="course-description">{{ cours.description }}</span></td>
+          <td>
+            <div class="badge-wrapper">
+              <span class="hours-badge">
+                <i class="far fa-clock mr-1"></i>{{ cours.nbHeures }}h
+              </span>
+            </div>
+          </td>
+          <td>
+            <div class="badge-wrapper">
+              <span class="coeff-badge">
+                <i class="fas fa-star mr-1"></i>{{ cours.coefficient }}
+              </span>
+            </div>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button 
+                pButton 
+                type="button"
+                icon="fas fa-eye" 
+                class="p-button-rounded p-button-text p-button-info"
+                (click)="showDetailDialog(cours)"
+                pTooltip="Détails"
+                tooltipPosition="top">
+              </button>
+
+              <button 
+                pButton 
+                type="button"
+                icon="fas fa-edit" 
+                class="p-button-rounded p-button-text p-button-warning"
+                (click)="editCours(cours)"
+                pTooltip="Modifier"
+                tooltipPosition="top">
+              </button>
+
+              <button 
+                pButton 
+                type="button"
+                icon="fas fa-trash-alt" 
+                class="p-button-rounded p-button-text p-button-danger"
+                (click)="confirmDelete(cours)"
+                pTooltip="Supprimer"
+                tooltipPosition="top">
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6">
+            <div class="empty-state">
+              <i class="fas fa-inbox"></i>
+              <h3>Aucun cours trouvé</h3>
+              <p>Vous n'avez pas encore de cours assignés.</p>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="loading">
+        <tr>
+          <td colspan="6">
+            <div class="loading-state">
+              <i class="fas fa-circle-notch fa-spin"></i>
+              <p>Chargement des cours...</p>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <!-- Dialog Détails -->
+  <p-dialog 
+    header="Détails du cours" 
+    [(visible)]="displayDetailDialog" 
+    [modal]="true" 
+    [style]="{width: '50vw'}" 
+    [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
+    [draggable]="false" 
+    [resizable]="false"
+    styleClass="custom-dialog">
+
+    <div *ngIf="selectedCours" class="cours-detail-content">
+      <div class="detail-group">
+        <label>Code</label>
+        <span class="course-code">{{ selectedCours.code }}</span>
+      </div>
+      <div class="detail-group">
+        <label>Titre</label>
+        <p class="detail-value">{{ selectedCours.titre }}</p>
+      </div>
+      <div class="detail-group">
+        <label>Description</label>
+        <p class="description-text">{{ selectedCours.description }}</p>
+      </div>
+      <div class="detail-row-2">
+        <div class="detail-group">
+          <label>Volume Horaire</label>
+          <span class="hours-badge"><i class="far fa-clock mr-1"></i>{{ selectedCours.nbHeures }}h</span>
+        </div>
+        <div class="detail-group">
+          <label>Coefficient</label>
+          <span class="coeff-badge"><i class="fas fa-star mr-1"></i>{{ selectedCours.coefficient }}</span>
+        </div>
+      </div>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <button pButton label="Fermer" icon="fas fa-times" class="p-button-text" (click)="displayDetailDialog = false"></button>
+    </ng-template>
+  </p-dialog>
+
+  <!-- Dialog Édition -->
+  <p-dialog 
+    [header]="coursToEdit?.id ? 'Modifier le cours' : 'Nouveau cours'" 
+    [(visible)]="displayEditDialog" 
+    [modal]="true" 
+    [style]="{width: '50vw', maxWidth: '600px'}" 
+    [breakpoints]="{ '960px': '75vw', '640px': '95vw' }"
+    (onHide)="resetEditForm()"
+    styleClass="custom-dialog form-dialog"
+    [draggable]="false" 
+    [resizable]="false">
+
+    <form *ngIf="coursToEdit" #editForm="ngForm" class="edit-form">
+      <div class="p-fluid grid-form">
+        
+        <!-- Code & Titre -->
+        <div class="form-row">
+          <div class="p-field col-4">
+            <label for="code">Code <span class="required-star">*</span></label>
+              <input 
+                pInputText 
+                id="code" 
+                name="code" 
+                [(ngModel)]="coursToEdit.code" 
+                required 
+                maxlength="10" 
+                placeholder="Ex: JAVA101"
+                #codeCtrl="ngModel"
+                [ngClass]="{'p-invalid': codeCtrl.invalid && (codeCtrl.dirty || codeCtrl.touched)}" />
+            <small *ngIf="codeCtrl.invalid && (codeCtrl.dirty || codeCtrl.touched)" class="error-msg">Requis</small>
+          </div>
+
+          <div class="p-field col-8">
+            <label for="titre">Titre <span class="required-star">*</span></label>
+              <input 
+                pInputText 
+                id="titre" 
+                name="titre" 
+                [(ngModel)]="coursToEdit.titre" 
+                required 
+                placeholder="Ex: Programmation Java Avancée"
+                #titreCtrl="ngModel"
+                [ngClass]="{'p-invalid': titreCtrl.invalid && (titreCtrl.dirty || titreCtrl.touched)}" />
+            <small *ngIf="titreCtrl.invalid && (titreCtrl.dirty || titreCtrl.touched)" class="error-msg">Requis</small>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="p-field">
+          <label for="description">Description</label>
+          <textarea 
+            pInputTextarea 
+            id="description" 
+            name="description" 
+            [(ngModel)]="coursToEdit.description" 
+            rows="4" 
+            autoResize="autoResize"
+            placeholder="Détails sur le contenu du cours...">
+          </textarea>
+        </div>
+
+        <!-- Heures & Coeff -->
+        <div class="form-row">
+          <div class="p-field col-6">
+            <label for="nbHeures">Heures <span class="required-star">*</span></label>
+            <p-inputNumber 
+              id="nbHeures" 
+              name="nbHeures" 
+              [(ngModel)]="coursToEdit.nbHeures" 
+              [min]="1" 
+              [showButtons]="true" 
+              buttonLayout="horizontal"
+              incrementButtonIcon="fas fa-plus"
+              decrementButtonIcon="fas fa-minus"
+              [required]="true">
+            </p-inputNumber>
+          </div>
+
+          <div class="p-field col-6">
+            <label for="coefficient">Coefficient <span class="required-star">*</span></label>
+            <p-inputNumber 
+              id="coefficient" 
+              name="coefficient" 
+              [(ngModel)]="coursToEdit.coefficient" 
+              [min]="1" 
+              [max]="20"
+              [showButtons]="true" 
+              buttonLayout="horizontal"
+              incrementButtonIcon="fas fa-plus"
+              decrementButtonIcon="fas fa-minus"
+              [required]="true">
+            </p-inputNumber>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <ng-template pTemplate="footer">
+      <div class="dialog-footer">
+        <button 
+          pButton 
+          label="Annuler" 
+          icon="fas fa-times" 
+          class="p-button-text p-button-secondary"
+          (click)="displayEditDialog = false">
+        </button>
+        <button 
+          pButton 
+          label="Enregistrer" 
+          icon="fas fa-check" 
+          class="p-button-primary"
+          [disabled]="editForm.invalid || loading"
+          (click)="saveCours()">
+        </button>
+      </div>
+    </ng-template>
+  </p-dialog>
+
+  <!-- Confirmation suppression -->
+  <p-confirmDialog 
+    header="Confirmation" 
+    icon="fas fa-exclamation-triangle" 
+    acceptLabel="Oui, supprimer"
+    rejectLabel="Annuler"
+    acceptButtonStyleClass="p-button-danger">
+  </p-confirmDialog>
+
+  <!-- Messages -->
+  <p-toast></p-toast>
+</div>

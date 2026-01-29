@@ -1,0 +1,133 @@
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <div class="welcome-card">
+      <div class="welcome-content">
+        <h2>Espace Formateur</h2>
+        <p>
+          Ravi de vous revoir, <strong>{{ formateur?.prenom }} {{ formateur?.nom }}</strong>.
+          Voici un aperçu de vos activités.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid" *ngIf="!loading">
+    <div class="stat-card primary">
+      <div class="stat-icon-wrapper">
+        <i class="fas fa-book"></i>
+      </div>
+      <div class="stat-content">
+        <h5>Mes cours</h5>
+        <h2>{{ stats.totalCours }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card success">
+      <div class="stat-icon-wrapper">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="stat-content">
+        <h5>Étudiants</h5>
+        <h2>{{ stats.totalInscrits }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card info">
+      <div class="stat-icon-wrapper">
+        <i class="fas fa-clock"></i>
+      </div>
+      <div class="stat-content">
+        <h5>Heures</h5>
+        <h2>{{ stats.totalHeures }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURS SECTION -->
+  <div class="section-card">
+    <div class="section-header">
+      <h5><i class="fas fa-book-open"></i> Mes Cours Actuels</h5>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Titre du module</th>
+            <th>Volume</th>
+            <th>Coef</th>
+            <th>Inscrits</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let cours of mesCours">
+            <td>
+              <span class="badge" style="background: var(--text-secondary); opacity: 0.8;">{{ cours.code }}</span>
+            </td>
+            <td style="font-weight: 500;">{{ cours.titre }}</td>
+            <td>{{ cours.nbHeures }} h</td>
+            <td>{{ cours.coefficient }}</td>
+            <td>
+              <span class="badge">
+                {{ cours.nbInscrits || 0 }} étudiants
+              </span>
+            </td>
+            <td style="text-align: right;" class="actions">
+              <a [routerLink]="['/formateur/cours', cours.id, 'etudiants']" class="btn-icon primary" title="Voir les étudiants">
+                <i class="fas fa-users"></i>
+              </a>
+              <a [routerLink]="['/formateur/cours', cours.id, 'notes']" class="btn-icon success" title="Saisir les notes">
+                <i class="fas fa-file-alt"></i>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="empty" *ngIf="mesCours.length === 0">
+        <i class="fas fa-inbox" style="font-size: 2rem; display: block; margin-bottom: 1rem; opacity: 0.5;"></i>
+        Vous n'avez aucun cours assigné pour le moment.
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIONS RAPIDES -->
+  <h5 style="margin-bottom: 1.5rem; font-weight: 600; color: var(--text-secondary);">Accès Rapide</h5>
+  <div class="actions-grid">
+    <a routerLink="/formateur/mes-cours" class="action-card">
+      <i class="fas fa-tasks"></i>
+      <h6>Gérer mes cours</h6>
+    </a>
+
+    <a routerLink="/formateur/saisir-notes" class="action-card">
+      <i class="fas fa-clipboard-check"></i>
+      <h6>Saisir des notes</h6>
+    </a>
+
+    <a routerLink="/formateur/profil" class="action-card">
+      <i class="fas fa-id-card"></i>
+      <h6>Mon profil</h6>
+    </a>
+
+    <!-- BOUTON AI QUIZ -->
+    <a (click)="openQuizDialog()" class="action-card ai-card">
+      <i class="fas fa-magic ai-icon"></i>
+      <h6>Générer Quiz IA</h6>
+    </a>
+  </div>
+
+  <app-quiz-generator></app-quiz-generator>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" *ngIf="loading">
+    <div class="spinner"></div>
+    <p style="font-weight: 500; color: var(--primary-color);">Chargement des données...</p>
+  </div>
+
+</div>

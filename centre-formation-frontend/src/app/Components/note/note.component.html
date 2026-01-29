@@ -1,0 +1,396 @@
+<div class="container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>
+          <i class="pi pi-chart-line mr-3"></i>
+          Mes Notes
+        </h2>
+        <p class="subtitle">Consultez vos résultats et votre moyenne</p>
+      </div>
+      <div class="header-actions">
+        <!-- Bouton d'ajout -->
+        <button 
+          pButton 
+          type="button" 
+          icon="pi pi-plus" 
+          label="Ajouter une note" 
+          class="p-button-success mr-3"
+          (click)="openAddNoteDialog()">
+        </button>
+        
+        <!-- Champ de recherche -->
+        <span class="p-input-icon-left search-input">
+          <i class="pi pi-search"></i>
+          <input 
+            type="text" 
+            pInputText 
+            placeholder="Rechercher par cours ou type..." 
+            [(ngModel)]="searchTerm" 
+            (input)="onSearch()"
+            class="search-field" />
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-cards">
+    <div class="stat-card highlight">
+      <div class="stat-icon bg-primary">
+        <i class="pi pi-star-fill"></i>
+      </div>
+      <div class="stat-info">
+        <h3 [class]="getMoyenneClass(moyenneGenerale)">{{ moyenneGenerale.toFixed(2) }}/20</h3>
+        <p>Moyenne Générale</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon bg-info">
+        <i class="pi pi-book"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ getNombreCoursAvecNotes() }}</h3>
+        <p>Cours Évalués</p>
+      </div>
+    </div>
+    
+    <div class="stat-card">
+      <div class="stat-icon bg-success">
+        <i class="pi pi-chart-bar"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ getTotalNotes() }}</h3>
+        <p>Total des Notes</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon bg-warning">
+        <i class="pi pi-trophy"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{ getMeilleureNote() }}</h3>
+        <p>Meilleure Note</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+
+  <!-- Notes par Cours -->
+  <div class="courses-container">
+    <div *ngFor="let cours of getCoursKeys()" class="cours-card">
+      <div class="cours-header">
+        <div class="cours-title">
+          <i class="pi pi-book mr-2"></i>
+          <h3>{{ cours }}</h3>
+        </div>
+        <div class="cours-moyenne">
+          <span class="moyenne-label">Moyenne:</span>
+          <span [class]="'moyenne-badge ' + getMoyenneClass(+getMoyenneCours(notesByCours[cours]))">
+            {{ getMoyenneCours(notesByCours[cours]) }}/20
+          </span>
+        </div>
+      </div>
+
+      <div class="notes-grid">
+        <div *ngFor="let note of notesByCours[cours]" class="note-item">
+          <div class="note-header-item">
+            <span [class]="'type-badge type-' + (note.typeEvaluation || '').toLowerCase()">
+              {{ getTypeEvaluationLabel(note.typeEvaluation) }}
+            </span>
+            <span class="note-date">
+              <i class="pi pi-calendar mr-1"></i>
+              {{ note.dateEvaluation | date: 'dd/MM/yyyy' }}
+            </span>
+          </div>
+          
+          <div class="note-value-container">
+            <span [class]="'note-value ' + getNoteClass(note.valeur)">
+              {{ note.valeur }}/20
+            </span>
+          </div>
+
+          <div class="note-student-info">
+            <i class="pi pi-user mr-1"></i>
+            <span>{{ note.etudiantPrenom }} {{ note.etudiantNom }}</span>
+          </div>
+
+          <div class="note-comment" *ngIf="note.commentaire">
+            <i class="pi pi-comment mr-1"></i>
+            <span>{{ note.commentaire }}</span>
+          </div>
+
+          <div class="note-actions">
+            <button 
+              pButton 
+              pRipple
+              type="button"
+              icon="pi pi-eye" 
+              class="p-button-text p-button-sm p-button-info"
+              pTooltip="Détails"
+              (click)="viewNote(note)">
+            </button>
+            <button 
+              pButton 
+              pRipple
+              type="button"
+              icon="pi pi-pencil" 
+              class="p-button-text p-button-sm p-button-warning"
+              pTooltip="Modifier"
+              (click)="editNote(note)">
+            </button>
+            <button 
+              pButton 
+              pRipple
+              type="button"
+              icon="pi pi-trash" 
+              class="p-button-text p-button-sm p-button-danger"
+              pTooltip="Supprimer"
+              (click)="deleteNote(note)">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="getCoursKeys().length === 0 && !loading" class="empty-state-container">
+      <div class="empty-state">
+        <i class="pi pi-inbox" style="font-size: 3rem; color: #9CA3AF;"></i>
+        <h3>Aucune note disponible</h3>
+        <p>{{ searchTerm ? 'Aucune note ne correspond à votre recherche' : 'Vous n\'avez pas encore de notes enregistrées' }}</p>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <p-progressSpinner 
+        [style]="{width: '50px', height: '50px'}" 
+        strokeWidth="4">
+      </p-progressSpinner>
+      <p>Chargement de vos notes...</p>
+    </div>
+  </div>
+</div>
+
+<!-- Dialog Ajout/Édition -->
+<p-dialog 
+  [header]="isEditMode ? 'Modifier une note' : 'Ajouter une note'" 
+  [(visible)]="displayEditDialog" 
+  [modal]="true" 
+  [style]="{width: '600px'}" 
+  [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
+  [draggable]="false" 
+  [resizable]="false"
+  (onHide)="resetNoteForm()">
+
+  <div class="form-content">
+    <!-- Sélection du cours -->
+    <div class="p-field mb-4">
+      <label for="cours" class="block mb-2">
+        Cours <span class="required-star">*</span>
+      </label>
+      <p-dropdown 
+        id="cours"
+        [options]="coursList" 
+        [(ngModel)]="currentNote.coursId" 
+        optionLabel="titre" 
+        optionValue="id"
+        placeholder="Sélectionner un cours" 
+        [style]="{'width':'100%'}"
+        [filter]="true"
+        filterBy="titre"
+        (onChange)="loadEtudiantsForCours()"
+        [showClear]="true">
+      </p-dropdown>
+    </div>
+
+    <!-- Sélection de l'étudiant -->
+    <div class="p-field mb-4">
+      <label for="etudiant" class="block mb-2">
+        Étudiant <span class="required-star">*</span>
+      </label>
+      <p-dropdown 
+        id="etudiant"
+        [options]="etudiantsDisponibles" 
+        [(ngModel)]="currentNote.etudiantId" 
+        optionLabel="nomComplet" 
+        optionValue="id"
+        placeholder="Sélectionner un étudiant" 
+        [style]="{'width':'100%'}"
+        [filter]="true"
+        filterBy="nomComplet"
+        [disabled]="!currentNote.coursId || etudiantsDisponibles.length === 0"
+        [showClear]="true">
+        <ng-template let-etudiant pTemplate="item">
+          <div class="flex align-items-center">
+            <i class="pi pi-user mr-2"></i>
+            <span>{{ etudiant.nomComplet }}</span>
+          </div>
+        </ng-template>
+      </p-dropdown>
+      <small class="text-muted" *ngIf="currentNote.coursId && etudiantsDisponibles.length === 0">
+        Aucun étudiant inscrit à ce cours
+      </small>
+    </div>
+
+    <!-- Type d'évaluation -->
+    <div class="p-field mb-4">
+      <label for="type" class="block mb-2">
+        Type d'évaluation <span class="required-star">*</span>
+      </label>
+      <p-dropdown 
+        id="type"
+        [options]="typesEvaluation" 
+        [(ngModel)]="currentNote.typeEvaluation" 
+        optionLabel="label" 
+        optionValue="value"
+        placeholder="Choisir le type" 
+        [style]="{'width':'100%'}"
+        [showClear]="true">
+      </p-dropdown>
+    </div>
+
+    <!-- Note -->
+    <div class="p-field mb-4">
+      <label for="valeur" class="block mb-2">
+        Note (/20) <span class="required-star">*</span>
+      </label>
+      <p-inputNumber 
+        id="valeur"
+        [(ngModel)]="currentNote.valeur" 
+        [min]="0" 
+        [max]="20" 
+        [step]="0.5"
+        [showButtons]="true"
+        buttonLayout="horizontal"
+        decrementButtonClass="p-button-danger"
+        incrementButtonClass="p-button-success"
+        incrementButtonIcon="pi pi-plus"
+        decrementButtonIcon="pi pi-minus"
+        [style]="{'width':'100%'}">
+      </p-inputNumber>
+    </div>
+
+    <!-- Date d'évaluation -->
+    <div class="p-field mb-4">
+      <label for="date" class="block mb-2">
+        Date d'évaluation
+      </label>
+      <p-calendar 
+        id="date"
+        [(ngModel)]="currentNote.dateEvaluation" 
+        dateFormat="dd/mm/yy" 
+        [showIcon]="true"
+        [style]="{'width':'100%'}"
+        placeholder="Sélectionner une date">
+      </p-calendar>
+    </div>
+
+    <!-- Commentaire -->
+    <div class="p-field mb-4">
+      <label for="commentaire" class="block mb-2">
+        Commentaire
+      </label>
+      <textarea 
+        id="commentaire"
+        pInputTextarea 
+        [(ngModel)]="currentNote.commentaire" 
+        rows="3" 
+        [style]="{'width':'100%'}"
+        placeholder="Ajouter un commentaire (optionnel)">
+      </textarea>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button 
+      pButton 
+      type="button" 
+      label="Annuler" 
+      icon="pi pi-times" 
+      class="p-button-text" 
+      (click)="displayEditDialog = false"
+      [disabled]="saving">
+    </button>
+    <button 
+      pButton 
+      type="button" 
+      [label]="isEditMode ? 'Modifier' : 'Enregistrer'" 
+      icon="pi pi-check" 
+      class="p-button-success" 
+      (click)="saveNote()"
+      [disabled]="!currentNote.coursId || !currentNote.etudiantId || !currentNote.typeEvaluation || saving"
+      [loading]="saving">
+    </button>
+  </ng-template>
+</p-dialog>
+
+<!-- Dialog Détails -->
+<p-dialog 
+  header="Détails de la note" 
+  [(visible)]="displayDetailDialog" 
+  [modal]="true" 
+  [style]="{width: '50vw'}" 
+  [breakpoints]="{ '960px': '75vw', '640px': '90vw' }"
+  [draggable]="false" 
+  [resizable]="false">
+
+  <div *ngIf="selectedNote" class="detail-content">
+    <div class="detail-section">
+      <h3><i class="pi pi-book mr-2"></i>Cours</h3>
+      <p><strong>{{ selectedNote.coursTitre }}</strong></p>
+    </div>
+
+    <div class="detail-section">
+      <h3><i class="pi pi-user mr-2"></i>Étudiant</h3>
+      <p><strong>{{ selectedNote.etudiantPrenom }} {{ selectedNote.etudiantNom }}</strong></p>
+    </div>
+
+    <div class="detail-row">
+      <div class="detail-item">
+        <strong>Type d'évaluation :</strong>
+        <span [class]="'type-badge type-' + (selectedNote.typeEvaluation || '').toLowerCase()">
+          {{ getTypeEvaluationLabel(selectedNote.typeEvaluation) }}
+        </span>
+      </div>
+
+      <div class="detail-item">
+        <strong>Note obtenue :</strong>
+        <span [class]="'note-badge ' + getNoteClass(selectedNote.valeur)">
+          {{ selectedNote.valeur }}/20
+        </span>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <strong>Date d'évaluation :</strong>
+      <p>
+        <i class="pi pi-calendar mr-1"></i>
+        {{ selectedNote.dateEvaluation | date: 'dd/MM/yyyy' }}
+      </p>
+    </div>
+
+    <div class="detail-section" *ngIf="selectedNote.commentaire">
+      <strong>Commentaire du formateur :</strong>
+      <p class="commentaire-full">{{ selectedNote.commentaire }}</p>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button 
+      pButton 
+      type="button" 
+      label="Fermer" 
+      icon="pi pi-times" 
+      class="p-button-text" 
+      (click)="displayDetailDialog = false">
+    </button>
+  </ng-template>
+</p-dialog>
